@@ -1,0 +1,34 @@
+{
+  "robot_name": "3-DOF Arm",
+  "base": {"x": 0, "y": 0, "z": 0, "mount_radius_mm": 60, "mount_height_mm": 30},
+  "end_effector": {"length_mm": 80, "mass_kg": 0.3},
+  "links": [
+    {
+      "name": "J1:base_rotate", "joint_type": "revolute",
+      "dh": {"a": 0, "alpha": -90, "d": 120, "theta_offset": 0},
+      "limits_deg": [-160, 160], "home_deg": 0,
+      "link_length_mm": 120, "link_diameter_mm": 60, "mass_kg": 3.0,
+      "direction": 1, "locked": false,
+      "motor": {"model": "BLDC-A", "rated_rpm": 4000, "gearbox_ratio": 133,
+                 "output_rpm": 30, "rated_torque_nm": 30, "weight_kg": 1.1}
+    },
+    {
+      "name": "J2:shoulder", "joint_type": "revolute",
+      "dh": {"a": 250, "alpha": 0, "d": 0, "theta_offset": 0},
+      "limits_deg": [-95, 95], "home_deg": 0,
+      "link_length_mm": 250, "link_diameter_mm": 50, "mass_kg": 2.2,
+      "direction": 1, "locked": false,
+      "motor": {"model": "BLDC-B", "rated_rpm": 3000, "gearbox_ratio": 120,
+                 "output_rpm": 25, "rated_torque_nm": 60, "weight_kg": 2.1}
+    },
+    {
+      "name": "J3:elbow", "joint_type": "revolute",
+      "dh": {"a": 200, "alpha": 0, "d": 0, "theta_offset": 0},
+      "limits_deg": [-130, 130], "home_deg": 45,
+      "link_length_mm": 200, "link_diameter_mm": 40, "mass_kg": 1.2,
+      "direction": 1, "locked": false,
+      "motor": {"model": "BLDC-C", "rated_rpm": 4000, "gearbox_ratio": 80,
+                 "output_rpm": 50, "rated_torque_nm": 25, "weight_kg": 0.8}
+    }
+  ]
+}
